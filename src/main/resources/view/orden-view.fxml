@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefHeight="460" prefWidth="880" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.autofix.controller.OrdenesController">
+    <padding>
+        <Insets top="14" right="14" bottom="14" left="14"/>
+    </padding>
+    <top>
+        <VBox spacing="8">
+            <Label fx:id="lblVehiculo" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblResumen"/>
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <TextField fx:id="txtMecanico" promptText="Mecánico responsable" prefWidth="165"/>
+                <TextField fx:id="txtDescripcion" promptText="Descripción del trabajo" prefWidth="185"/>
+                <TextField fx:id="txtMonto" promptText="Monto trabajo ($)" prefWidth="125"/>
+                <CheckBox fx:id="chkDescuento" text="Descuento"/>
+                <TextField fx:id="txtDescuento" promptText="Monto desc. ($)" prefWidth="115"/>
+                <Button text="Generar Orden" onAction="#onGenerarOrden"/>
+            </HBox>
+            <HBox spacing="10">
+                <Button text="Eliminar Orden" onAction="#onEliminarOrden"/>
+                <Button text="Cerrar" onAction="#onCerrar"/>
+            </HBox>
+        </VBox>
+    </top>
+    <center>
+        <TableView fx:id="tablaOrdenes">
+            <BorderPane.margin>
+                <Insets top="10" bottom="10"/>
+            </BorderPane.margin>
+            <columns>
+                <TableColumn fx:id="colIdOrden" text="N° Orden" prefWidth="80"/>
+                <TableColumn fx:id="colMecanico" text="Mecánico Responsable" prefWidth="160"/>
+                <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="250"/>
+                <TableColumn fx:id="colMontoOrden" text="Monto Orden" prefWidth="120"/>
+                <TableColumn fx:id="colDescuento" text="Descuento" prefWidth="110"/>
+                <TableColumn fx:id="colTotalFinal" text="Neto Orden" prefWidth="120"/>
+            </columns>
+        </TableView>
+    </center>
+    <bottom>
+        <Label fx:id="lblMensaje" text="Ingresa una orden para este vehículo."/>
+    </bottom>
+</BorderPane>

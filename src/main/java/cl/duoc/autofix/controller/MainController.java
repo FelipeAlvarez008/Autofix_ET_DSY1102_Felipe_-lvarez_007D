@@ -198,9 +198,10 @@ public class MainController {
             return;
         }
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/cl/duoc/autofix/view/ordenes-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/orden-view.fxml"));
             Parent vista = loader.load();
-
+            OrdenesController controlador = loader.getController();
+            controlador.setVehiculo(vehiculo);
 
             Stage ventana = new Stage();
             ventana.setTitle("Órdenes de " + vehiculo.getPatenteFormateada());
